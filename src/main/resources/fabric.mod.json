@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "imbrace",
+  "version": "${version}",
+  "name": "IMBRACE CLIENT",
+  "description": "IMBRACE CLIENT - a modular Fabric client utility with a glass-style ClickGUI.",
+  "authors": ["IMBRACE"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.imbrace.ImbraceClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
