@@ -116,6 +116,9 @@ public final class Draw {
 
     public static String fit(TextRenderer tr, String s, int maxWidth) {
         if (tr.getWidth(s) <= maxWidth) return s;
-        return tr.trimToWidth(s, Math.max(0, maxWidth - tr.getWidth("..."))) + "...";
+        int budget = Math.max(0, maxWidth - tr.getWidth("..."));
+        int end = s.length();
+        while (end > 0 && tr.getWidth(s.substring(0, end)) > budget) end--;
+        return s.substring(0, end) + "...";
     }
 }

@@ -8,7 +8,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -24,10 +23,7 @@ public final class ImbraceClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> Config.save());
-        HudElementRegistry.attachElementAfter(
-                VanillaHudElements.MISC_OVERLAYS,
-                Identifier.of(ID, "overlay"),
-                (ctx, tickCounter) -> ModuleManager.hud(ctx, tickCounter));
+        HudElementRegistry.addLast(Identifier.of(ID, "overlay"), (ctx, tickCounter) -> ModuleManager.hud(ctx, tickCounter));
     }
 
     private void tick(MinecraftClient mc) {

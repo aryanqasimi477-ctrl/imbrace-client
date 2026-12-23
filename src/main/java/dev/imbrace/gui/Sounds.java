@@ -11,7 +11,7 @@ public final class Sounds {
     public static void click(float pitch) {
         if (!InterfaceModule.sounds()) return;
         try {
-            MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, pitch, 0.35f));
+            MinecraftClient.getInstance().getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK.value(), pitch, 0.35f));
         } catch (RuntimeException ignored) {
             // UI sounds are cosmetic
         }
